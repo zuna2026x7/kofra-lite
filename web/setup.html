@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your store · Kofra</title>
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/theme-init.js"></script>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/assets/kofra.css">
+</head>
+<body>
+<div class="setup">
+  <div class="setup-side">
+    <span class="wordmark"><span class="store-logo" id="kofra-mark"></span>Kofra</span>
+
+    <ol class="stepper" id="stepper">
+      <li data-state="current"><span class="dot">1</span>Store</li>
+      <li><span class="dot">2</span>Appearance</li>
+      <li><span class="dot">3</span>Admin</li>
+      <li><span class="dot">4</span>AI</li>
+    </ol>
+
+    <form id="form" novalidate>
+      <!-- 1. Store -->
+      <section data-step="1">
+        <h1>Set up your store</h1>
+        <p class="lead">Give it a name people will recognise. Everything here can be changed later in Settings.</p>
+        <div class="field">
+          <label class="label" for="name">Store name</label>
+          <input class="input" id="name" name="name" required maxlength="80" placeholder="e.g. Acme Tools" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label class="label" for="tagline">Description <span class="optional">(optional)</span></label>
+          <input class="input" id="tagline" name="tagline" maxlength="160" placeholder="Internal tools and firmware for the engineering team">
+          <p class="help">Shown under the page title on Discover.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="slug">Short name</label>
+          <input class="input mono" id="slug" name="slug" pattern="[a-z0-9\-]{2,40}" maxlength="40" placeholder="acme-tools" autocomplete="off" spellcheck="false">
+          <p class="help">Used in links and by CI, e.g. <code><span id="slug-echo">acme-tools</span></code>. Lowercase letters, numbers and dashes.</p>
+        </div>
+      </section>
+
+      <!-- 2. Appearance -->
+      <section data-step="2" hidden>
+        <h1>Make it look like yours</h1>
+        <p class="lead">Pick a brand colour. Kofra derives the rest, including dark mode, and keeps text readable.</p>
+        <div class="field">
+          <span class="label" id="brand-label">Brand colour</span>
+          <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="brand-label"></div>
+          <div class="color-input">
+            <input type="color" id="primary-picker" aria-label="Custom brand colour">
+            <input class="input" id="primary" name="primary" maxlength="7" aria-label="Brand colour hex value" spellcheck="false">
+          </div>
+          <p class="check-line" id="contrast"></p>
+        </div>
+        <div class="field">
+          <span class="label">Appearance</span>
+          <div class="segmented">
+            <label><input type="radio" name="mode" value="light">Light</label>
+            <label><input type="radio" name="mode" value="system" checked>System</label>
+            <label><input type="radio" name="mode" value="dark">Dark</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Corners</span>
+          <div class="segmented">
+            <label><input type="radio" name="radius" value="4">Sharp</label>
+            <label><input type="radio" name="radius" value="8" checked>Default</label>
+            <label><input type="radio" name="radius" value="12">Round</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Admin -->
+      <section data-step="3" hidden>
+        <h1>Create the admin account</h1>
+        <p class="lead">This account invites publishers, approves releases and manages settings.</p>
+        <div class="field">
+          <label class="label" for="admin-name">Your name</label>
+          <input class="input" id="admin-name" name="adminName" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="label" for="email">Work email</label>
+          <input class="input" id="email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" minlength="12" required autocomplete="new-password">
+          <p class="help" id="pw-help">At least 12 characters. A short phrase works well.</p>
+        </div>
+        <div class="field" id="token-field">
+          <label class="label" for="token">Setup token</label>
+          <input class="input mono" id="token" name="token" required autocomplete="off" spellcheck="false">
+          <p class="help">Printed in the server log the first time Kofra starts.</p>
+        </div>
+        <p class="check-line ok" id="token-ok" hidden></p>
+      </section>
+
+      <!-- 4. AI (optional) -->
+      <section data-step="4" hidden>
+        <h1>Connect an AI assistant <span class="badge">Optional</span></h1>
+        <p class="lead">Kofra can use any OpenAI-compatible endpoint — OpenAI, Azure, or a model you host with Ollama or vLLM — to draft descriptions, write screenshot alt text and give you insights about the store. You can do this later in Settings.</p>
+        <div class="field">
+          <label class="label" for="ai-url">Endpoint base URL</label>
+          <input class="input mono" id="ai-url" name="aiUrl" type="url" placeholder="https://api.openai.com/v1" spellcheck="false">
+        </div>
+        <div class="field">
+          <label class="label" for="ai-model">Model</label>
+          <input class="input mono" id="ai-model" name="aiModel" placeholder="gpt-4o-mini · qwen2.5:14b" spellcheck="false">
+        </div>
+        <div class="field">
+          <label class="label" for="ai-key">API key <span class="optional">(if needed)</span></label>
+          <input class="input mono" id="ai-key" name="aiKey" type="password" autocomplete="off">
+          <p class="help">Stored encrypted on your server.</p>
+        </div>
+      </section>
+
+      <p class="help server-link"><a id="server-link" href="/setup/server">Review server settings first</a> (address, database, file storage, sign-in). Optional.</p>
+      <div id="msg" role="alert"></div>
+      <div class="setup-actions">
+        <button type="button" class="btn btn-ghost" id="back" hidden>Back</button>
+        <button type="button" class="btn btn-ghost" id="skip" hidden>Skip for now</button>
+        <button type="submit" class="btn btn-primary" id="next">Continue</button>
+      </div>
+    </form>
+
+    <div class="setup-foot"><span>Kofra · self-hosted app store</span><span id="host"></span></div>
+  </div>
+
+  <div class="setup-preview" aria-hidden="true">
+    <div class="preview-caption" id="preview-caption"></div>
+    <div class="preview-frame" id="preview"></div>
+  </div>
+</div>
+<script type="module" src="/assets/setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/dist/
+/.kofra-data/
+*.db
+*.db-wal
+*.db-shm
+setup-link.txt
+setup-token

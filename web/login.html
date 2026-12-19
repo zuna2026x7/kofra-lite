@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/theme-init.js"></script>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/assets/kofra.css">
+</head>
+<body class="auth-page">
+  <main class="auth">
+    <a class="wordmark" href="/" id="brand"><span class="store-logo" id="mark"></span><span id="store-name">Store</span></a>
+    <div class="card auth-card">
+      <h1 id="title">Sign in</h1>
+      <p class="text-muted" id="lead">Use your account to browse and install apps.</p>
+      <div id="sso" hidden></div>
+      <form id="form" novalidate>
+        <div class="field"><label class="label" for="username" id="user-label">Email</label>
+          <input class="input" id="username" name="username" required autocomplete="username" autofocus></div>
+        <div class="field"><label class="label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" required autocomplete="current-password"></div>
+        <div id="msg" role="alert"></div>
+        <button class="btn btn-primary btn-lg auth-submit" type="submit" id="submit">Sign in</button>
+      </form>
+    </div>
+    <p class="auth-foot"><button class="link-btn" type="button" id="switch" hidden></button></p>
+    <p class="auth-foot" id="foot">Forgot your password? Ask a store admin to reset it.</p>
+  </main>
+  <script type="module" src="/assets/login.js"></script>
+</body>
+</html>

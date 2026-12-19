@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store</title>
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/theme-init.js"></script>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/assets/kofra.css">
+</head>
+<body class="app-body">
+  <div id="update-strip" class="update-strip" hidden></div>
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <div class="scroll" id="scroll">
+        <main class="page" id="view" tabindex="-1">
+          <div class="loading"><span class="skeleton" style="width:180px;height:28px"></span><span class="skeleton" style="width:340px;height:16px;margin-top:12px"></span></div>
+        </main>
+        <footer class="site-foot" id="site-foot" aria-label="About this store">
+          <p class="by">Built with <svg class="icon heart" aria-hidden="true"><use href="/assets/icons.svg#i-heart"/></svg> by <a href="https://vineetjk.github.io/kofra/" target="_blank" rel="noopener">Kofra</a></p>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
